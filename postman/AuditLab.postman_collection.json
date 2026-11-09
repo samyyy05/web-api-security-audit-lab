@@ -1,0 +1,20 @@
+{
+  "info": {
+    "name": "Advanced Web & API Pentesting - Local Audit Lab",
+    "description": "Deliberately insecure local lab. Run only at localhost:5000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:5000"}, {"key": "token", "value": ""}],
+  "item": [
+    {"name":"Health / lab mode","request":{"method":"GET","url":"{{baseUrl}}/api/health"}},
+    {"name":"Login as Alice (sets token)","event":[{"listen":"test","script":{"type":"text/javascript","exec":["if (pm.response.code === 200) {","  pm.collectionVariables.set('token', pm.response.json().access_token);","}"]}}],"request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"username\":\"alice\",\"password\":\"AlicePass123!\"}"},"url":"{{baseUrl}}/api/login"}},
+    {"name":"My JWT identity","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/me"}},
+    {"name":"Own profile (id 1)","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/profiles/1"}},
+    {"name":"IDOR / BOLA (id 2)","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/profiles/2"}},
+    {"name":"Admin stats as Alice","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/api/admin/stats"}},
+    {"name":"Products normal search","request":{"method":"GET","url":"{{baseUrl}}/api/products?q=Laptop"}},
+    {"name":"Products SQLi (paste q payload manually)","request":{"method":"GET","url":"{{baseUrl}}/api/products?q=nonexistent"}},
+    {"name":"Post stored XSS marker","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"body":{"mode":"raw","raw":"{\"body\":\"<script>document.body.dataset.auditxss='confirmed'</script>\"}"},"url":"{{baseUrl}}/api/comments"}},
+    {"name":"View comments HTML","request":{"method":"GET","url":"{{baseUrl}}/comments"}}
+  ]
+}

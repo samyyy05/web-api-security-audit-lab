@@ -1,0 +1,64 @@
+{
+  "mode": "vulnerable",
+  "target": "http://127.0.0.1:5000",
+  "timestamp_utc": "2026-11-09T20:15:00.938723+00:00",
+  "all_pass": true,
+  "results": [
+    {
+      "test": "Authorized own profile",
+      "observed": 200,
+      "expected": 200,
+      "pass": true,
+      "explanation": "Control test"
+    },
+    {
+      "test": "IDOR / BOLA (Alice -> Bob)",
+      "observed": 200,
+      "expected": 200,
+      "pass": true,
+      "explanation": "Object-level authorization"
+    },
+    {
+      "test": "Broken function-level access control",
+      "observed": 200,
+      "expected": 200,
+      "pass": true,
+      "explanation": "Alice cannot access admin statistics"
+    },
+    {
+      "test": "SQL injection result count",
+      "observed": 4,
+      "expected": 4,
+      "pass": true,
+      "explanation": "SQL concatenation vs bound parameter"
+    },
+    {
+      "test": "Unsigned JWT accepted",
+      "observed": 200,
+      "expected": 200,
+      "pass": true,
+      "explanation": "Signature validation"
+    },
+    {
+      "test": "Expired JWT accepted",
+      "observed": 200,
+      "expected": 200,
+      "pass": true,
+      "explanation": "Token expiration validation"
+    },
+    {
+      "test": "Create stored test comment",
+      "observed": 201,
+      "expected": 201,
+      "pass": true,
+      "explanation": "Add a harmless DOM marker to the lab"
+    },
+    {
+      "test": "Stored XSS raw script present",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "explanation": "Browser executes only in vulnerable mode; verify manually"
+    }
+  ]
+}

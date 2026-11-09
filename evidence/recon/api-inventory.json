@@ -1,0 +1,44 @@
+[
+  {
+    "method": "GET",
+    "path": "/",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "server": "Werkzeug/3.1.9 Python/3.12.16"
+  },
+  {
+    "method": "GET",
+    "path": "/api",
+    "status": 200,
+    "content_type": "application/json",
+    "server": "Werkzeug/3.1.9 Python/3.12.16"
+  },
+  {
+    "method": "GET",
+    "path": "/api/health",
+    "status": 200,
+    "content_type": "application/json",
+    "server": "Werkzeug/3.1.9 Python/3.12.16"
+  },
+  {
+    "method": "GET",
+    "path": "/api/products?q=Laptop",
+    "status": 200,
+    "content_type": "application/json",
+    "server": "Werkzeug/3.1.9 Python/3.12.16"
+  },
+  {
+    "method": "GET",
+    "path": "/api/comments",
+    "status": 200,
+    "content_type": "application/json",
+    "server": "Werkzeug/3.1.9 Python/3.12.16"
+  },
+  {
+    "method": "GET",
+    "path": "/comments",
+    "status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "server": "Werkzeug/3.1.9 Python/3.12.16"
+  }
+]

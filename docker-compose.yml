@@ -1,0 +1,15 @@
+name: auditlab
+services:
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    ports:
+      - "127.0.0.1:3000:3000"
+    restart: "no"
+  audit-api:
+    build: ./api
+    environment:
+      LAB_MODE: ${LAB_MODE:-vulnerable}
+      DEMO_JWT_SECRET: ${DEMO_JWT_SECRET:-local-training-only-secret}
+    ports:
+      - "127.0.0.1:5000:5000"
+    restart: "no"
