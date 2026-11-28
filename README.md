@@ -126,7 +126,6 @@ The API ships with fake training accounts (Alice, Bob, and Admin). Their credent
 - [`evidence/automation/`](evidence/automation/) — vulnerable/fixed JSON and screenshots.
 - [`evidence/fixes/`](evidence/fixes/) — remediation examples and retests.
 - [`evidence/zap/`](evidence/zap/) — curated ZAP screenshots (raw report files may remain local).
-- [`report/`](report/) — French audit report (LaTeX; add the final PDF if cleared for publication).
 
 Only sanitized evidence should be uploaded. ZAP baseline alerts require review and should not be represented as validated exploits without independent confirmation.
 
